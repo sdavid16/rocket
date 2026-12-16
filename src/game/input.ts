@@ -54,7 +54,7 @@ export class InputManager {
   private handleKeyUp = (event: KeyboardEvent): void => { this.keys.delete(event.code); };
 
   getPlayerInput(playerIndex: number, localTwoPlayer: boolean): CarInput {
-    const gamepad = navigator.getGamepads?.()[playerIndex] ?? null;
+    const gamepad = navigator.getGamepads?.()?.[playerIndex] ?? null;
     const keys = this.keys;
     let throttle = 0;
     let steer = 0;
