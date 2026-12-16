@@ -2,18 +2,16 @@ import { access, readFile, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const root = process.cwd();
-const htmlPath = resolve(root, 'index.html');
-const html = await readFile(htmlPath, 'utf8');
+const html = await readFile(resolve(root, 'index.html'), 'utf8');
+const jsName = 'index-yFZa-oMh.js';
+const cssName = 'index-Bl49i4ze.css';
 
-const jsMatch = html.match(/<script\\b[^>]*src=["']\\.\\/(index-[^"']+\\.js)["']/i);
-const cssMatch = html.match(/<link\\b[^>]*href=["']\\.\\/(index-[^"']+\\.css)["']/i);
-
-if (!jsMatch || !cssMatch) {
-  throw new Error('index.html debe referenciar el bundle JS y la hoja CSS locales.');
+if (!html.includes(`src="./${jsName}"`) || !html.includes(`href="./${cssName}"`)) {
+  throw new Error('index.html debe apuntar a los bundles locales del juego.');
 }
 
-const jsPath = resolve(root, jsMatch[1]);
-const cssPath = resolve(root, cssMatch[1]);
+const jsPath = resolve(root, jsName);
+const cssPath = resolve(root, cssName);
 
 for (const assetPath of [jsPath, cssPath]) {
   await access(assetPath);
