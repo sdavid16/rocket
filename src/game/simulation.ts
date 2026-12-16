@@ -1,5 +1,5 @@
 import { Quaternion, Vector3 } from "three";
-import { ARENA, BLUE_SPAWNS, BOOST_PAD_LAYOUT, PHYSICS, ORANGE_SPAWNS } from "./constants";
+import { BLUE_SPAWNS, BOOST_PAD_LAYOUT, PHYSICS, ORANGE_SPAWNS } from "./constants";
 import type {
   BallState, CarInput, CarState, MatchConfig, SimulationState, Team,
 } from "./types";
