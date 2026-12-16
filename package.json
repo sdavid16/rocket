@@ -1,26 +1,23 @@
 {
-  "name": "@oxc-project/types",
-  "version": "0.163.0",
-  "description": "Types for Oxc AST nodes",
-  "keywords": [
-    "AST",
-    "Parser"
-  ],
-  "homepage": "https://oxc.rs",
-  "bugs": "https://github.com/oxc-project/oxc/issues",
-  "license": "MIT",
-  "author": "Boshen and oxc contributors",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/oxc-project/oxc.git",
-    "directory": "npm/oxc-types"
-  },
-  "funding": {
-    "url": "https://github.com/sponsors/oxc-project"
-  },
-  "files": [
-    "types.d.ts"
-  ],
+  "name": "rp",
+  "version": "1.0.0",
   "type": "module",
-  "types": "types.d.ts"
+  "description": "Juego arcade de fútbol vehicular 3D inspirado en Rocket League",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && npm run verify",
+    "preview": "vite preview",
+    "verify": "node scripts/verify-bundle.mjs"
+  },
+  "keywords": ["threejs", "vite", "typescript", "rocket-league", "arcade"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
 }
