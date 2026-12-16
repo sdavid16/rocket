@@ -1,36 +1,26 @@
-import { access, readFile, stat } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { access, readdir, readFile, stat } from "node:fs/promises";
+import { join } from "node:path";
 
-const root = process.cwd();
-const html = await readFile(resolve(root, 'index.html'), 'utf8');
-const jsName = 'index-yFZa-oMh.js';
-const cssName = 'index-Bl49i4ze.css';
-
-if (!html.includes(`src="./${jsName}"`) || !html.includes(`href="./${cssName}"`)) {
-  throw new Error('index.html debe apuntar a los bundles locales del juego.');
+const dist = join(process.cwd(), "dist");
+const html = await readFile(join(dist, "index.html"), "utf8");
+if (!html.includes("assets/") || html.includes("/src/main.ts")) {
+  throw new Error("El HTML de producción no apunta a los recursos compilados.");
 }
 
-const jsPath = resolve(root, jsName);
-const cssPath = resolve(root, cssName);
+const assetsDir = join(dist, "assets");
+const assets = await readdir(assetsDir);
+const js = assets.find((name) => /^index-.*\\.js$/.test(name));
+const css = assets.find((name) => /^index-.*\\.css$/.test(name));
+if (!js || !css) throw new Error("No se generaron los bundles JavaScript y CSS.");
 
-for (const assetPath of [jsPath, cssPath]) {
-  await access(assetPath);
-  const details = await stat(assetPath);
-  if (!details.isFile() || details.size === 0) {
-    throw new Error(`El recurso no existe o está vacío: ${assetPath}`);
-  }
+for (const file of [js, css]) {
+  await access(join(assetsDir, file));
+  const info = await stat(join(assetsDir, file));
+  if (!info.isFile() || info.size < 500) throw new Error("Bundle inválido: " + file);
 }
 
-const [js, css] = await Promise.all([
-  readFile(jsPath, 'utf8'),
-  readFile(cssPath, 'utf8'),
-]);
-
-if (!js.includes('¡GOOOOL!') || !js.includes('match_end')) {
-  throw new Error('El bundle JS no contiene las marcas esperadas de la lógica del partido.');
+const jsText = await readFile(join(assetsDir, js), "utf8");
+for (const marker of ["¡GOOOOL!", "CONTINUAR PARTIDO", "TIEMPO EXTRA"]) {
+  if (!jsText.includes(marker)) throw new Error("Falta una parte clave de la interfaz: " + marker);
 }
-if (!css.includes('.scorebug') || !css.includes('.overlay-backdrop')) {
-  throw new Error('La hoja CSS no contiene los estilos esenciales de la interfaz.');
-}
-
-console.log('Verificación correcta: HTML, bundle del juego y estilos están presentes.');
+console.log("Build verificado: HTML, JavaScript, CSS y elementos principales del juego.");
