@@ -1,0 +1,22 @@
+{
+  "name": "rp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "3D Rocket League inspired arcade vehicular soccer game",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}
