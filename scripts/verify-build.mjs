@@ -9,8 +9,8 @@ if (!html.includes("assets/") || html.includes("/src/main.ts")) {
 
 const assetsDir = join(dist, "assets");
 const assets = await readdir(assetsDir);
-const js = assets.find((name) => /^index-.*\\.js$/.test(name));
-const css = assets.find((name) => /^index-.*\\.css$/.test(name));
+const js = assets.find((name) => /^index-.*\.js$/.test(name));
+const css = assets.find((name) => /^index-.*\.css$/.test(name));
 if (!js || !css) throw new Error("No se generaron los bundles JavaScript y CSS.");
 
 for (const file of [js, css]) {
