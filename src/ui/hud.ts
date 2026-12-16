@@ -12,9 +12,10 @@ export interface HUDCallbacks {
 const ARC_LENGTH = 2 * Math.PI * 56;
 
 function escapeHTML(value: string): string {
-  return value.replace(/[&<>"']/g, (character) => ({
+  const replacements: Record<string, string> = {
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-  })[character] ?? character);
+  };
+  return value.replace(/[&<>"']/g, (character) => replacements[character] ?? character);
 }
 
 export class GameHUD {
