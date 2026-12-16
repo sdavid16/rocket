@@ -1,4 +1,4 @@
-import type { CarState, MatchConfig, SimulationState } from "../game/types";
+import type { MatchConfig, SimulationState } from "../game/types";
 
 export interface HUDCallbacks {
   onStartMatch: (config: MatchConfig) => void;
