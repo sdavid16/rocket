@@ -21,7 +21,7 @@ import {
   WebGLRenderer,
 } from "three";
 import { ARENA, BOOST_PAD_LAYOUT, PHYSICS } from "./constants";
-import type { CarState, SimulationState, Team } from "./types";
+import type { CarInput, CarState, SimulationState } from "./types";
 
 interface CarVisual {
   root: Group;
@@ -324,7 +324,7 @@ export class GameRenderer {
     dt: number,
     p1BallCam: boolean,
     p2BallCam: boolean,
-    inputs: Map<string, { boost: boolean }>,
+    inputs: ReadonlyMap<string, CarInput>,
   ): void {
     const activeIds = new Set(state.cars.map((car) => car.id));
     for (const [id, visual] of this.carVisuals) {
