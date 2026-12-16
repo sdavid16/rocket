@@ -13,6 +13,7 @@ export function stepCar(
   dt: number,
 ): void {
   const forward = new Vector3(0, 0, 1).applyQuaternion(car.quat).normalize();
+  const speed = car.vel.length();
   const boosting = input.boost && car.boost > 0.1;
 
   if (input.jump && !car.prevJumpInput) {
