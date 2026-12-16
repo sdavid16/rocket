@@ -2,7 +2,6 @@ import {
   AmbientLight,
   BoxGeometry,
   BufferGeometry,
-  CircleGeometry,
   Color,
   CylinderGeometry,
   DirectionalLight,
@@ -130,14 +129,12 @@ export class GameRenderer {
       new Vector3(ARENA.halfWidth, 0.09, 0),
     ], "#85a5c2", 0.7);
 
-    const centreCircle = new CircleGeometry(12, 64);
     const circlePoints: Vector3[] = [];
     for (let i = 0; i <= 64; i++) {
       const angle = (i / 64) * Math.PI * 2;
       circlePoints.push(new Vector3(Math.cos(angle) * 12, 0.1, Math.sin(angle) * 12));
     }
     this.addLine(circlePoints, "#85a5c2", 0.65);
-    this.scene.remove(new Mesh(centreCircle));
 
     for (const [z, color] of [[-ARENA.halfLength + 11, lineBlue], [ARENA.halfLength - 11, lineOrange]] as const) {
       const area = [
